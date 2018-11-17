@@ -2,7 +2,7 @@ Fragment lifecycle is always hard. Moreover, If you create multiple tabs with mu
 
 Before deep dive into how Medusa makes lifecycle simple for you, It needs to be understood how to attach/detach and show/hide works.
 
-# **Attach and Detach fragments**
+# **Attach and Detach Fragments**
 When you **detach** the fragment, it is removed from the UI, however its state is still being actively managed by the fragment manager. When going into this state its view hierarchy is destroyed. 
 
 _`onPause()`_
@@ -19,3 +19,9 @@ _`onResume()`_
 methods are called when you attach the fragment. You will notice that onCreate() method is not called again. Because detached fragment's states are hold in fragment manager. So it will not be created again.
 
 If you want to create performant application better you use attach/detach fragments. And also, LiveData is a great library to make your application lifecycle aware. So If you choose to attach/detach your fragments, you will be friend with lifecycle so with `LiveData` of Architecture Components.
+
+# **Show and Hide Fragments**
+
+When you hide a fragment, non of fragment lifecycle methods are called. It is same with make a view invisible. All states and UI elements are kept in memory. If you have dozens of fragment in your stack, be aware of memory when you are using **hide**.
+
+But in some cases, It will be good to hide fragment instead of detach. For example If you don't want to remove and load all UI elements, better you use **hide/show** fragment instead of **attach/detach**.
