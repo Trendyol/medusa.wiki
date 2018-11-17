@@ -28,6 +28,8 @@ But in some cases, It will be good to hide fragment instead of detach. For examp
 
 # **Fragment Lifecycle with Medusa**
 
+## Default Behavior
+
 Medusa's default behavior `NavigatorTransaction.ATTACH_DETACH` But you can change the default behavior. 
 
 Create a configuration for navigator.
@@ -45,3 +47,17 @@ navigator = MultipleStackNavigator(
 ```
 Be aware of changing default behaviour to `NavigatorTransaction.SHOW_HIDE`. With this, non of your fragment lifecycle methods are called (except creating and destroying). Moreover you can get out of memory If you start lots of fragment in your app.
 
+## Combine HIDE_SHOW and ATTACH_DETACH
+
+In some cases, you have exception for some fragments. You may want to `NavigatorTransaction.SHOW_HIDE` only for special fragment(Heavy UI or another case) and `NavigatorTransaction.ATTACH_DETACH` all others.
+
+Medusa helps you in that case too.
+
+```kotlin
+class SpecialFragment: Fragment(), OnNavigatorTransactionListener {
+
+    override fun getNavigatorTransaction(): NavigatorTransaction {
+        return NavigatorTransaction.SHOW_HIDE
+    }
+}
+```
