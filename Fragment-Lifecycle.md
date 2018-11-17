@@ -25,3 +25,23 @@ If you want to create performant application better you use attach/detach fragme
 When you hide a fragment, non of fragment lifecycle methods are called. It is same with make a view invisible. All states and UI elements are kept in memory. If you have dozens of fragment in your stack, be aware of memory when you are using **hide**.
 
 But in some cases, It will be good to hide fragment instead of detach. For example If you don't want to remove and load all UI elements, better you use **hide/show** fragment instead of **attach/detach**.
+
+# **Fragment Lifecycle with Medusa**
+
+Medusa's default behavior `NavigatorTransaction.ATTACH_DETACH` But you can change the default behavior. 
+
+Create a configuration for navigator.
+```kotlin
+val configuration = NavigatorConfiguration(defaultNavigatorTransaction = NavigatorTransaction.SHOW_HIDE)
+```
+Pass configuration as a parameter to navigator.
+```kotlin
+navigator = MultipleStackNavigator(
+            fragmentManager,
+            R.id.fragmentContainer,
+            rootFragmentList,
+            navigatorListener,
+            navigatorConfiguration = configuration)
+```
+Be aware of changing default behaviour to `NavigatorTransaction.SHOW_HIDE`. With this, non of your fragment lifecycle methods are called (except creating and destroying). Moreover you can get out of memory If you start lots of fragment in your app.
+
