@@ -23,7 +23,7 @@ For instance, the fragment has a recyclerview and showing list of products. What
 
 Here is `OnGoBackListener` comes to help. If you have a condition in the fragment for going back, you can implement this interface in your fragment.
 ```kotlin
-class ProductsFragment : Fragment() {
+class ProductsFragment : Fragment(), OnGoBackListener {
 
     override fun onGoBack(): Boolean {
          if(shouldScrollToTop()) {
