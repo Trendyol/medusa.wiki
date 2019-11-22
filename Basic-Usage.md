@@ -1,22 +1,49 @@
 ## Basic Usage ## 
 
-Create your root fragment list
+Create your root fragments with a provider as ```List<() -> Fragment>```
 ```kotlin
-private val rootFragmentList = arrayOf(home, search, settings)
+private val rootFragmentProvider: List<() -> Fragment> = 
+    listOf(
+        { homeFragment },
+        { searchFragment },
+        { settingsFragment }
+    )
 ```
 
 Initialize navigator in your activity
 ```kotlin
-navigator = MultipleStackNavigator(
-            fragmentManager, 
-            R.id.fragmentContainer,
-            rootFragmentList,
-            navigatorListener)
+val navigator: MultipleStackNavigator = 
+    MultipleStackNavigator(
+        fragmentManager, 
+        R.id.fragmentContainer,
+        rootFragmentProvider,
+        navigatorListener
+    )
+```
+
+Call ```initialize``` in onCreate
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    setContentView(R.layout.activity_main)
+
+    navigator.initialize(savedInstanceState)
+        
+    // ...
+}
+```
+
+Call ```onSaveInstanceState``` in onSaveInstanceState
+```kotlin
+override fun onSaveInstanceState(outState: Bundle) {
+    navigator.onSaveInstanceState(outState)
+    super.onSaveInstanceState(outState)
+}
 ```
 
 Listen for changes to update UI
 ```kotlin
-private val navigatorListener = object : NavigatorListener{
+private val navigatorListener = object : NavigatorListener {
     override fun onTabChanged(tabIndex: Int) {
         //Update your UI. Medusa will notify you when tab is changed.
     }
@@ -26,8 +53,8 @@ private val navigatorListener = object : NavigatorListener{
 Override onBackPressed()
 ```kotlin
 override fun onBackPressed() {
-    if (multipleStackNavigator.canGoBack()) {
-        multipleStackNavigator.goBack()
+    if (navigator.canGoBack()) {
+        navigator.goBack()
     } else {
         super.onBackPressed()
     }
