@@ -65,3 +65,10 @@ Start fragment
 ```kotlin
 navigator.start(newFragment) 
 ```
+
+
+You can find samples for [Kotlin][1] and [Java][2].
+
+[1]: https://github.com/Trendyol/medusa/blob/master/app/src/main/java/com/trendyol/medusa/MainActivity.kt
+[2]: https://github.com/Trendyol/medusa/blob/master/app/src/main/java/com/trendyol/medusa/MainActivity2.java
+
